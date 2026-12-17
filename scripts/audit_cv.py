@@ -65,18 +65,32 @@ def normalize(text):
     return " ".join(text.split())
 
 
+def extract_pdf(path):
+    # Some pdftotext builds omit entire CJK passages while still exiting 0.
+    for command, flags in (
+        ("pdftotext", ["-enc", "UTF-8", "-layout", str(path.resolve()), "-"]),
+        ("mutool", ["draw", "-q", "-F", "txt", "-o", "-", str(path.resolve())]),
+    ):
+        extractor = shutil.which(command)
+        if not extractor:
+            continue
+        result = subprocess.run([extractor, *flags], capture_output=True, timeout=45)
+        if result.returncode or b"error" in result.stderr.lower():
+            continue
+        text = result.stdout.decode("utf-8")
+        if text.strip():
+            return text
+    raise ValueError(
+        f"Could not reliably extract {path.name}. Check pdftotext or mutool, "
+        "then inspect the PDF or use a verified UTF-8 transcript."
+    )
+
+
 def read_cv(path):
     suffix = path.suffix.lower()
     pages = None
     if suffix == ".pdf":
-        extractor = shutil.which("pdftotext")
-        if not extractor:
-            raise ValueError("pdftotext unavailable. Export both files as UTF-8 text and verify pages separately.")
-        result = subprocess.run(
-            [extractor, "-enc", "UTF-8", "-layout", str(path.resolve()), "-"],
-            capture_output=True, timeout=45, check=True,
-        )
-        text = result.stdout.decode("utf-8")
+        text = extract_pdf(path)
         sections = text.split("\f")
         if not sections[-1].strip():
             sections.pop()

@@ -19,6 +19,31 @@
 
 若岗位强调实验台搭建或在线部署，这段经历能支持信号处理和模型评价。搭建、在线部署等能力需要另外寻找证据。只做语言润色时保留用户原有的叙述重点。
 
+## 申请邮件
+
+先判断邮件角色。用户拿来做素材的旧邮件只提取本人陈述的经历，忽略引用的他人履历、签名和转发链。用户要求升级邮件时，识别收件人、申请项目、入学时间、联系目的和附件。用户要求 CV 与邮件一起交付时，用同一份核实后的事实生成两份独立文本。
+
+- 用主题点明申请目的与具体研究方向。有岗位编号或规定主题时照用。称呼依可靠的姓名和职称，缺少姓名时使用合适的团队或招生办公室称呼。
+- 首段交代学术身份和联系原因。用一项真正相关的工作说明本人贡献，再写与课题组或岗位的联系。引用对方具体论文、研究或空缺前查实出处。没有依据时用申请人的研究问题说明兴趣。
+- 结尾只提一个可回答的请求，例如是否考虑该方向的博士生。按实际情况提及附件、公开作品和签名。避免复述整份 CV。默认只提供可复制的主题与正文，发送须另有明确授权。
+- 核对称呼、项目名、入学时间、作者顺序、成果状态、研究条件和附件名。简历写在审时，邮件也应使用相同状态。若渠道仅允许网申，说明正式递交路径。
+
+**教学示例。** 假定申请人为工程硕士生，已核实导师研究方向为传感器数据质量，用户会随信附上简历。
+
+> **Subject — PhD inquiry on sensor data quality**
+>
+> Dear Professor Lee,
+>
+> I am a master’s student in engineering studying how timing errors affect sensor data. I wrote a script to align signals from three recorded experiments and compared two estimators during load changes.
+>
+> Your group’s work on sensor data quality relates to a question I would like to pursue in a PhD. How can we distinguish errors caused by timing offsets from changes in the underlying system?
+>
+> Would you be open to supervising a doctoral project on this topic? I have attached my CV for context.
+>
+> Best regards,
+>
+> Alex Chen
+
 ## 交付与回读
 
 - **粘贴文本或 Markdown。** 直接返回可用稿。保持原有标题层级和链接。全稿审校时可把原文与候选稿的可见文字写入本地临时目录，检查后不把中间文件混入交付。
@@ -28,7 +53,7 @@
 
 ## 本地差异检查
 
-路径相对于本技能目录。使用 Python 3.9+ 标准库。输入可为可检索 PDF（需要 `pdftotext`）或 UTF-8 的 `.txt`、`.md`。Word 和 LaTeX 优先使用渲染得到的文本版 PDF，必要时比较整理过的可见文字。脚本只读取本地文件，向标准输出写入 JSON。差异可能包含邮箱和链接，核查时留在本地。
+路径相对于本技能目录。使用 Python 3.9+ 标准库。输入可为可检索 PDF（使用 `pdftotext` 或 `mutool`）或 UTF-8 的 `.txt`、`.md`。Word 和 LaTeX 优先使用渲染得到的文本版 PDF，必要时比较整理过的可见文字。脚本只读取本地文件，向标准输出写入 JSON。差异可能包含邮箱和链接，核查时留在本地。
 
 ```sh
 python scripts/audit_cv.py original.txt revised.txt

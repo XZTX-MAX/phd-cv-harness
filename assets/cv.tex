@@ -1,0 +1,31 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=19mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+%LANGUAGE%
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\usepackage{xcolor,enumitem,needspace,tabularx}
+\definecolor{ink}{HTML}{192937}
+\definecolor{accent}{HTML}{175773}
+\usepackage[unicode,colorlinks=true,urlcolor=accent,pdfdisplaydoctitle=true]{hyperref}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlist[itemize]{leftmargin=1.25em,topsep=2pt,parsep=0pt,itemsep=1.5pt,
+  label=\textcolor{accent}{\textbullet}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\pagestyle{plain}
+\newcommand{\cvsection}[1]{%
+  \par\addvspace{12pt}\Needspace{5\baselineskip}%
+  {\sffamily\large\bfseries\color{accent}#1\par}%
+  \nobreak\vspace{1pt}{\color{accent}\hrule height 0.55pt}\nobreak\vspace{3pt}}
+\newcommand{\cventry}[2]{%
+  \par\addvspace{5pt}\Needspace{3\baselineskip}%
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X@{\hspace{0.8em}}r@{}}
+    \textbf{#1} & {\small\sffamily\color{accent}#2}
+  \end{tabularx}\par\nobreak}
+\begin{document}
+\color{ink}\raggedright
+%CONTENT%
+\end{document}
