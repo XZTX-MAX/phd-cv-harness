@@ -1,0 +1,4 @@
+interface:
+  display_name: "PhD CV 润色与核查"
+  short_description: "按博士项目要求润色学术简历，核对研究贡献、论文状态和申请格式"
+  default_prompt: "请用 $phd-cv-harness 润色这份博士申请简历，保留事实和原有模板，交付修订稿、关键修改说明及待确认项。"
